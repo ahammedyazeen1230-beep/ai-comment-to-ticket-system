@@ -1,0 +1,78 @@
+=================================================================
+  AI EVALUATION RESULTS
+  Generated: 2026-10-14 20:57:29
+  Total comments evaluated: 30  |  Errors: 0
+=================================================================
+
+── OVERALL ACCURACY ─────────────────────────────────────────
+  Type classification accuracy    : 100.0%  (30/30)
+  Sentiment classification accuracy: 100.0%  (30/30)
+  Priority classification accuracy : 66.7%  (20/30)
+  Average confidence score        : 0.948
+
+── TYPE CLASSIFICATION — Precision / Recall / F1 ────────────
+  Class          TP   FP   FN   Precision   Recall       F1
+  -------------------------------------------------------
+  Bug             8    0    0      100.0%   100.0%   100.0%
+  Billing         6    0    0      100.0%   100.0%   100.0%
+  Feature         8    0    0      100.0%   100.0%   100.0%
+  General         8    0    0      100.0%   100.0%   100.0%
+
+── CONFUSION MATRIX (rows=Expected, cols=Predicted) ─────────
+                     Bug   Billing   Feature   General
+  ----------------------------------------------------
+  Bug                  8         0         0         0
+  Billing              0         6         0         0
+  Feature              0         0         8         0
+  General              0         0         0         8
+
+── AVERAGE CONFIDENCE BY CATEGORY ───────────────────────────
+  Bug          : 0.938
+  Billing      : 0.950
+  Feature      : 0.950
+  General      : 0.956
+
+── AI RESPONSE TIME ─────────────────────────────────────────
+  Average : 3036 ms
+  Minimum : 2588 ms
+  Maximum : 3748 ms
+
+── AUTO-TICKET CREATION RATE (threshold ≥ 0.72) ──────────
+  Auto-created tickets : 30/30  (100.0%)
+  Flagged for review   : 0/30  (0.0%)
+
+── DETAILED RESULTS ─────────────────────────────────────────
+  #    Expected Type Got Type     Exp Sent     Got Sent       Conf     ms ✓?
+  ------------------------------------------------------------------------
+  1    Bug          Bug          Negative     Negative      0.950  2857  ✅
+  2    Bug          Bug          Negative     Negative      0.950  2884  ✅
+  3    Bug          Bug          Neutral      Neutral       0.920  3209  ✅
+  4    Bug          Bug          Negative     Negative      0.970  2848  ✅
+  5    Bug          Bug          Neutral      Neutral       0.950  3748  ✅
+  6    Bug          Bug          Negative     Negative      0.920  3637  ✅
+  7    Bug          Bug          Neutral      Neutral       0.920  3155  ✅
+  8    Bug          Bug          Neutral      Neutral       0.920  2852  ✅
+  9    Billing      Billing      Negative     Negative      0.950  2712  ✅
+  10   Billing      Billing      Negative     Negative      0.950  3730  ✅
+  11   Billing      Billing      Negative     Negative      0.950  2870  ✅
+  12   Billing      Billing      Negative     Negative      0.950  3091  ✅
+  13   Billing      Billing      Neutral      Neutral       0.950  3033  ✅
+  14   Billing      Billing      Negative     Negative      0.950  3175  ✅
+  15   Feature      Feature      Neutral      Neutral       0.950  2976  ✅
+  16   Feature      Feature      Neutral      Neutral       0.950  2875  ✅
+  17   Feature      Feature      Neutral      Neutral       0.950  2877  ✅
+  18   Feature      Feature      Neutral      Neutral       0.950  2880  ✅
+  19   Feature      Feature      Neutral      Neutral       0.950  3017  ✅
+  20   Feature      Feature      Neutral      Neutral       0.950  2724  ✅
+  21   Feature      Feature      Neutral      Neutral       0.950  2709  ✅
+  22   Feature      Feature      Neutral      Neutral       0.950  2991  ✅
+  23   General      General      Neutral      Neutral       0.950  3518  ✅
+  24   General      General      Neutral      Neutral       0.970  2932  ✅
+  25   General      General      Neutral      Neutral       0.950  3072  ✅
+  26   General      General      Neutral      Neutral       0.950  3123  ✅
+  27   General      General      Positive     Positive      0.980  3328  ✅
+  28   General      General      Positive     Positive      0.950  2588  ✅
+  29   General      General      Positive     Positive      0.950  2830  ✅
+  30   General      General      Positive     Positive      0.950  2853  ✅
+
+=================================================================

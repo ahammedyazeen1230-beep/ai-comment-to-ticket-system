@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Ticketing Dashboard</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app" id="app">
+    <div class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon"><i class="ti ti-ticket" aria-hidden="true"></i></div>
+        <span class="logo-text">AI Ticketing</span>
+      </div>
+      <div id="nav"></div>
+      <div class="sidebar-bottom">
+        <div class="nav-item" style="padding:6px 0;justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="avatar" id="user-avatar">AY</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:12px;font-weight:500" id="user-name">Agent</div>
+              <div style="font-size:11px;color:#888">Support Agent</div>
+            </div>
+          </div>
+          <button onclick="doLogout()" title="Logout" style="background:none;border:none;cursor:pointer;color:#888;font-size:18px;padding:4px">
+            <i class="ti ti-logout"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="main">
+      <div class="topbar">
+        <span class="topbar-title" id="page-title">Dashboard</span>
+        <div class="topbar-actions">
+          <button class="icon-btn"><i class="ti ti-bell" aria-hidden="true" style="font-size:16px"></i></button>
+          <div class="avatar" style="font-size:11px" id="topbar-avatar">AY</div>
+        </div>
+      </div>
+      <div class="content" id="content"></div>
+    </div>
+  </div>
+
+  <script>
+    // Redirect to login if not authenticated
+    if (!localStorage.getItem("token")) {
+      window.location.href = "login.html";
+    }
+
+    // Show user info
+    const email = localStorage.getItem("userEmail") || "agent@example.com";
+    const userInitials = email.slice(0, 2).toUpperCase();
+    document.getElementById("user-avatar").textContent = userInitials;
+    document.getElementById("topbar-avatar").textContent = userInitials;
+    document.getElementById("user-name").textContent = email.split("@")[0];
+
+    function doLogout() {
+      localStorage.removeItem("token");
+      localStorage.removeItem("userEmail");
+      window.location.href = "login.html";
+    }
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
